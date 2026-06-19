@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson · I & I: Long and Short · Maria Azbel English</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --espresso:  #2A2520;
+  --gold:      #AF915B;
+  --olive:     #4A7C6A;
+  --warm-grey: #3A3228;
+  --mid-grey:  #3D3530;
+  --cream:     #F9F5F0;
+  --paper:     #FDFAF7;
+  --dark-bg:   #1A1410;
+  --rule:      rgba(42,37,32,0.12);
+  --serif:     'Cormorant Garamond', Georgia, serif;
+  --sans:      'Lato', sans-serif;
+  --max:       740px;
+  /* Sound colours */
+  --long-bg:   rgba(175,145,91,0.09);
+  --long-border: rgba(175,145,91,0.3);
+  --long-text: #AF915B;
+  --short-bg:  rgba(74,124,106,0.09);
+  --short-border: rgba(74,124,106,0.3);
+  --short-text: #4A7C6A;
+  /* Feedback */
+  --ok:  #3a7a5a;
+  --err: #8b3020;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--paper); color: var(--espresso); font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; min-height: 100vh; }
+.inner { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
+
+/* TOPBAR */
+.topbar { background: var(--espresso); position: sticky; top: 0; z-index: 100; }
+.topbar .inner { display: flex; justify-content: space-between; align-items: center; padding: 13px 32px; }
+.topbar-brand { font-family: var(--serif); font-size: 16px; font-weight: 500; color: var(--cream); }
+.topbar-brand em { color: var(--gold); font-style: italic; }
+.topbar-right { display: flex; align-items: center; gap: 14px; }
+.lesson-badge { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a8078; padding: 4px 10px; border: 1px solid rgba(107,98,88,0.3); border-radius: 20px; }
+.btn-print { padding: 6px 14px; font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #8a8078; background: transparent; border: 1px solid rgba(107,98,88,0.3); border-radius: 6px; cursor: pointer; transition: all 0.2s; }
+.btn-print:hover { border-color: var(--gold); color: var(--cream); }
+
+/* HERO */
+.hero { background: var(--dark-bg); padding: 64px 0 52px; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 40%, rgba(175,145,91,0.09) 0%, transparent 65%); pointer-events: none; }
+.hero-kicker { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+.hero-kicker::before { content:''; display:block; width:24px; height:1px; background:var(--gold); opacity:.7; }
+.hero h1 { font-family: var(--serif); font-size: clamp(38px,5vw,58px); font-weight: 500; line-height: 1.0; color: var(--cream); margin-bottom: 28px; }
+.hero h1 em { color: var(--gold); font-style: italic; }
+.hero-sounds { display: flex; gap: 16px; }
+.sound-badge { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 0; border-radius: 10px; width: 160px; flex-shrink: 0; border: 1px solid var(--long-border); background: var(--long-bg); }
+.sound-badge-short { border-color: var(--short-border); background: var(--short-bg); }
+.sound-ipa { font-family: var(--serif); font-size: 36px; font-weight: 500; line-height: 1; }
+.sound-badge-long .sound-ipa { color: var(--gold); }
+.sound-badge-short .sound-ipa { color: var(--olive); }
+.sound-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8078; font-weight: 700; }
+.sound-example { font-family: var(--serif); font-size: 14px; font-style: italic; }
+.sound-badge-long .sound-example { color: rgba(175,145,91,0.8); }
+.sound-badge-short .sound-example { color: rgba(74,124,106,0.9); }
+
+/* TABS */
+.tabs-wrap { background: var(--cream); border-bottom: 1px solid var(--rule); position: sticky; top: 47px; z-index: 90; }
+.tabs-nav { display: flex; overflow-x: auto; scrollbar-width: none; max-width: var(--max); margin: 0 auto; padding: 0 32px; }
+.tabs-nav::-webkit-scrollbar { display: none; }
+.tab-btn { flex-shrink: 0; padding: 15px 16px; font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--warm-grey); background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.tab-btn:hover { color: var(--espresso); }
+.tab-btn.active { color: var(--espresso); border-bottom-color: var(--gold); }
+.tab-btn .tab-num { font-family: var(--serif); font-size: 13px; font-weight: 500; color: var(--gold); margin-right: 5px; }
+
+/* PANELS */
+.tab-panel { display: none; padding: 52px 0 80px; animation: panelIn 0.35s ease both; }
+.tab-panel.active { display: block; }
+@keyframes panelIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+/* TYPOGRAPHY */
+.sec-kicker { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
+.sec-title { font-family: var(--serif); font-size: clamp(28px,4vw,40px); font-weight: 500; line-height: 1.1; color: var(--espresso); margin-bottom: 10px; }
+.sec-title em { color: var(--gold); font-style: italic; }
+.sec-desc { font-size: 14px; color: var(--warm-grey); font-weight: 400; line-height: 1.8; margin-bottom: 32px; }
+.sub-heading { font-family: var(--serif); font-size: 22px; font-weight: 500; color: var(--espresso); margin: 36px 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+.divider { height: 1px; background: var(--rule); margin: 28px 0; }
+
+/* VIDEO / AUDIO EMBED */
+.video-wrap { position: relative; width: 100%; padding-top: 56.25%; border-radius: 10px; overflow: hidden; border: 1px solid var(--rule); background: #000; margin-bottom: 24px; }
+.video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+.audio-wrap { width: 100%; border-radius: 8px; overflow: hidden; border: 1px solid var(--rule); margin-bottom: 20px; background: var(--cream); }
+.audio-wrap iframe { width: 100%; height: 80px; border: none; display: block; }
+
+/* THEORY */
+.theory-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+.theory-card { border-radius: 10px; padding: 24px; }
+.theory-long { background: var(--long-bg); border: 1px solid var(--long-border); }
+.theory-short { background: var(--short-bg); border: 1px solid var(--short-border); }
+.theory-tag { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; margin-bottom: 10px; }
+.theory-long .theory-tag { color: var(--gold); }
+.theory-short .theory-tag { color: var(--olive); }
+.theory-symbol { font-family: var(--serif); font-size: 40px; font-weight: 500; line-height: 1; margin-bottom: 8px; }
+.theory-long .theory-symbol { color: var(--gold); }
+.theory-short .theory-symbol { color: var(--olive); }
+.theory-desc { font-size: 13px; color: var(--warm-grey); line-height: 1.65; }
+.theory-examples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.theory-chip { font-family: var(--serif); font-size: 15px; font-style: italic; padding: 3px 10px; border-radius: 20px; }
+.theory-long .theory-chip { background: rgba(175,145,91,0.13); color: var(--espresso); }
+.theory-short .theory-chip { background: rgba(74,124,106,0.13); color: var(--espresso); }
+
+/* SPELL TABLE */
+.spell-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+.spell-table th { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; padding: 10px 14px; text-align: left; border-bottom: 1.5px solid var(--rule); }
+.spell-table td { padding: 10px 14px; font-size: 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.spell-table tr:last-child td { border-bottom: none; }
+.spell-table td:first-child { font-weight: 700; font-size: 13px; color: var(--espresso); white-space: nowrap; }
+.spell-table td:last-child { color: var(--warm-grey); font-weight: 400; }
+.spell-long th { color: var(--gold); }
+.spell-short th { color: var(--olive); }
+
+/* PRACTICE PHRASES */
+.practice-list { display: flex; flex-direction: column; }
+.practice-item { display: flex; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.practice-num { font-family: var(--serif); font-size: 15px; color: #7a7068; min-width: 18px; }
+.practice-phrase { font-family: var(--serif); font-size: 20px; color: var(--espresso); line-height: 1.4; }
+.practice-phrase mark { background: none; font-weight: 700; }
+.practice-phrase mark.long { color: var(--gold); }
+.practice-phrase mark.short { color: var(--olive); }
+
+/* MINIMAL PAIRS */
+.pairs-list { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.pair-item { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; border-bottom: 1px solid var(--rule); transition: background 0.15s; }
+.pair-item:last-child { border-bottom: none; }
+.pair-long-cell { padding: 14px 18px; font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--espresso); background: var(--long-bg); text-align: center; border-right: 1px solid var(--rule); }
+.pair-short-cell { padding: 14px 18px; font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--espresso); background: var(--short-bg); text-align: center; }
+
+/* SORT EXERCISE */
+.sort-bank { display: flex; flex-wrap: wrap; gap: 8px; padding: 18px 20px; background: var(--cream); border: 1px solid var(--rule); border-radius: 10px 10px 0 0; min-height: 60px; }
+.sort-word { padding: 7px 15px; border-radius: 20px; font-family: var(--serif); font-size: 16px; background: var(--paper); border: 1px solid var(--rule); cursor: grab; transition: all 0.15s; user-select: none; }
+.sort-word:hover { border-color: var(--gold); color: var(--gold); }
+.sort-columns { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--rule); border-top: none; border-radius: 0 0 10px 10px; overflow: hidden; }
+.sort-col-header { padding: 10px 16px; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; border-bottom: 1px solid var(--rule); }
+.sort-col:first-child .sort-col-header { color: var(--gold); background: var(--long-bg); border-right: 1px solid var(--rule); }
+.sort-col:last-child .sort-col-header { color: var(--olive); background: var(--short-bg); }
+.sort-drop { min-height: 120px; padding: 14px; display: flex; flex-wrap: wrap; gap: 7px; align-content: flex-start; }
+.sort-col:first-child .sort-drop { border-right: 1px solid var(--rule); background: rgba(175,145,91,0.03); }
+.sort-col:last-child .sort-drop { background: rgba(74,124,106,0.03); }
+.sort-placeholder { font-size: 12px; color: rgba(58,50,40,0.35); padding: 2px; align-self: flex-start; }
+.sort-placed { padding: 5px 13px; border-radius: 20px; font-family: var(--serif); font-size: 15px; cursor: grab; transition: opacity 0.15s; }
+.sort-long { background: rgba(175,145,91,0.15); color: var(--espresso); }
+.sort-short { background: rgba(74,124,106,0.15); color: var(--espresso); }
+.sort-placed:hover { opacity: 0.6; }
+.sort-actions { display: flex; gap: 10px; margin-top: 14px; align-items: center; flex-wrap: wrap; }
+.sort-result { font-size: 13px; font-style: italic; }
+.sort-result.ok { color: var(--ok); }
+.sort-result.no { color: var(--err); }
+
+/* RHYME MATCH */
+.rhyme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.rhyme-col { display: flex; flex-direction: column; gap: 22px; }
+.rhyme-col-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; color: var(--warm-grey); padding-bottom: 10px; border-bottom: 1px solid var(--rule); margin-bottom: 2px; }
+.rhyme-item { display: flex; align-items: center; padding: 12px 16px; border-radius: 8px; background: var(--cream); border: 1px solid var(--rule); cursor: pointer; transition: all 0.15s; }
+.rhyme-item:hover { border-color: rgba(175,145,91,0.4); }
+.rhyme-item.selected-a { border-color: var(--gold); background: rgba(175,145,91,0.08); }
+.rhyme-item.selected-b { border-color: #964E59; background: rgba(150,78,89,0.07); }
+.rhyme-item.matched { border-color: var(--olive); background: rgba(74,124,106,0.08); cursor: default; }
+.rhyme-word { font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--espresso); }
+
+/* SENTENCES */
+.sentences-list { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.sentence-row { display: flex; align-items: baseline; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--rule); }
+.sentence-row:last-child { border-bottom: none; }
+.sentence-num { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--warm-grey); font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+.sentence-text { font-family: var(--serif); font-size: 19px; color: var(--espresso); line-height: 1.55; white-space: nowrap; overflow: visible; }
+.sentence-text mark.long { background: none; color: var(--gold); font-weight: 700; }
+.sentence-text mark.short { background: none; color: var(--olive); font-weight: 700; }
+
+/* BOTH SOUNDS */
+.both-wrap { display: flex; flex-wrap: wrap; gap: 12px; }
+.both-chip { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--espresso); padding: 10px 20px; background: rgba(175,145,91,0.05); border: 1px solid var(--rule); border-radius: 8px; }
+.both-chip mark.long { background: none; color: var(--gold); }
+.both-chip mark.short { background: none; color: var(--olive); }
+
+/* BUTTONS */
+.next-tab-wrap { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--rule); display: flex; justify-content: flex-end; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 6px; font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; border: none; }
+.btn-primary { background: var(--espresso); color: var(--cream); }
+.btn-primary:hover { background: var(--mid-grey); }
+.btn-check { background: transparent; border: 1px solid var(--rule); color: var(--warm-grey); font-family: var(--sans); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; padding: 8px 16px; border-radius: 5px; cursor: pointer; transition: all 0.2s; }
+.btn-check:hover { border-color: var(--gold); color: var(--gold); }
+.btn-done { background: var(--olive); color: white; }
+.btn-done:hover { background: #3d6b5a; }
+
+/* COMPLETE */
+.complete-card { background: var(--dark-bg); border-radius: 12px; padding: 56px 40px; text-align: center; }
+.complete-badge { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 16px; }
+.complete-title { font-family: var(--serif); font-size: 36px; font-weight: 500; color: var(--cream); margin-bottom: 14px; line-height: 1.1; }
+.complete-title em { color: var(--gold); font-style: italic; }
+.complete-note { font-size: 14px; color: #8a8078; line-height: 1.8; max-width: 380px; margin: 0 auto 28px; }
+
+/* FOOTER */
+.footer { background: var(--dark-bg); }
+.footer .inner { display: flex; justify-content: center; align-items: center; padding: 24px 32px; border-top: 1px solid rgba(255,255,255,0.07); }
+.footer-copy { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(249,245,240,0.55); }
+
+@media (max-width: 540px) {
+  .inner { padding: 0 16px; }
+  .tabs-nav { padding: 0 16px; }
+  .topbar .inner { padding: 13px 16px; }
+  .theory-grid { grid-template-columns: 1fr; }
+  .rhyme-grid { grid-template-columns: 1fr; }
+  .hero-sounds { flex-wrap: wrap; }
+  .both-item { grid-template-columns: 1fr; }
+  .footer .inner { flex-direction: column; align-items: flex-start; padding: 20px 16px; }
+}
+
+/* PRINT */
+.print-answers { display: none; }
+.print-a-row { padding: 5px 0; border-bottom: 1px solid rgba(42,37,32,0.08); break-inside: avoid; }
+.print-a-q { font-size: 0.82rem; color: var(--warm-grey); margin-bottom: 4px; line-height: 1.4; }
+.print-a-num { font-size: 0.72rem; color: #8b3020; font-weight: 700; margin-right: 4px; }
+.print-a-answer { font-size: 0.88rem; color: var(--espresso); line-height: 1.5; }
+.print-a-line { border-bottom: 1px solid rgba(42,37,32,0.15); height: 18px; margin-top: 2px; }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm 16mm 15mm 16mm;
+  }
+
+  /* ── COLOUR OVERRIDE ── */
+  :root {
+    --espresso:    #1a1714;
+    --gold:        #7a5c10;
+    --olive:       #2a5e3a;
+    --warm-grey:   #4a4038;
+    --cream:       #f5f2ee;
+    --paper:       #ffffff;
+    --dark-bg:     #ffffff;
+    --rule:        #d0c8be;
+    --long-bg:     #faf6ee;
+    --long-border: #c8a840;
+    --short-bg:    #eef5f0;
+    --short-border:#2a5e3a;
+  }
+
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    font-size: 9pt;
+    line-height: 1.45;
+    background: #fff;
+    color: #1a1714;
+  }
+
+  /* ── HIDE EVERYTHING INTERACTIVE ── */
+  .topbar,
+  .tabs-wrap,
+  .next-tab-wrap,
+  .btn-print,
+  .btn-check,
+  .btn-done,
+  .video-wrap,
+  .audio-wrap,
+  .pair-speak,
+  .sort-bank,
+  .sort-actions,
+  .complete-card { display: none !important; }
+
+  /* ── HERO ── */
+  .hero {
+    background: #fff !important;
+    padding: 0 0 12pt !important;
+    border-bottom: 1.5pt solid #1a1714 !important;
+    margin-bottom: 12pt;
+  }
+  .hero::before { display: none !important; }
+  .hero-kicker {
+    font-size: 7pt !important;
+    color: #7a5c10 !important;
+    margin-bottom: 3pt !important;
+  }
+  .hero h1 {
+    font-size: 18pt !important;
+    color: #1a1714 !important;
+    margin-bottom: 8pt !important;
+  }
+  .hero-sounds { gap: 10pt !important; }
+  .sound-badge {
+    width: 110pt !important;
+    padding: 8pt 0 !important;
+    border: 0.5pt solid #c8a840 !important;
+    background: #faf6ee !important;
+    border-radius: 5pt !important;
+  }
+  .sound-badge-short {
+    border-color: #2a5e3a !important;
+    background: #eef5f0 !important;
+  }
+  .sound-ipa { font-size: 16pt !important; }
+  .sound-label { font-size: 6.5pt !important; }
+  .sound-example { font-size: 7pt !important; }
+
+  /* ── INNER PADDING ── */
+  .inner { padding: 0 !important; }
+
+  /* ── SHOW ALL TAB PANELS ── */
+  .tab-panel {
+    display: block !important;
+    padding: 0 !important;
+    margin-bottom: 0 !important;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .tab-panel + .tab-panel {
+    border-top: 0.75pt solid #d0c8be;
+    padding-top: 10pt !important;
+    margin-top: 10pt !important;
+  }
+
+  /* ── SECTION LABELS ── */
+  .sec-kicker {
+    font-size: 6.5pt !important;
+    color: #7a5c10 !important;
+    margin-bottom: 2pt !important;
+    letter-spacing: 0.18em;
+  }
+  .sec-title {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+    font-size: 14pt !important;
+    color: #1a1714 !important;
+    margin-bottom: 4pt !important;
+    line-height: 1.1 !important;
+  }
+  .sec-desc {
+    font-size: 7.5pt !important;
+    color: #4a4038 !important;
+    margin-bottom: 7pt !important;
+    line-height: 1.5 !important;
+  }
+  .sub-heading {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+    font-size: 10pt !important;
+    margin: 7pt 0 4pt !important;
+    padding-bottom: 3pt !important;
+    border-bottom: 0.4pt solid #d0c8be !important;
+    color: #1a1714 !important;
+  }
+  .divider { display: none !important; }
+
+  /* ── THEORY CARDS ── */
+  .theory-grid {
+    gap: 8pt !important;
+  }
+  .theory-card {
+    padding: 8pt 10pt !important;
+    border-radius: 3pt !important;
+  }
+  .theory-long {
+    background: #faf6ee !important;
+    border: 0.4pt solid #c8a840 !important;
+  }
+  .theory-short {
+    background: #eef5f0 !important;
+    border: 0.4pt solid #2a5e3a !important;
+  }
+  .theory-tag { font-size: 6pt !important; margin-bottom: 4pt !important; }
+  .theory-symbol { font-size: 18pt !important; margin-bottom: 4pt !important; }
+  .theory-desc { font-size: 7pt !important; line-height: 1.4 !important; }
+  .theory-examples { margin-top: 5pt !important; gap: 4pt !important; }
+  .theory-chip { font-size: 7.5pt !important; padding: 1pt 6pt !important; }
+
+  /* ── SPELLING TABLE ── */
+  .spell-table th {
+    font-size: 6.5pt !important;
+    padding: 4pt 8pt !important;
+  }
+  .spell-table td {
+    font-size: 7.5pt !important;
+    padding: 4pt 8pt !important;
+    line-height: 1.3 !important;
+  }
+
+  /* ── PRACTICE PHRASES ── */
+  .practice-list { }
+  .practice-item {
+    padding: 5pt 0 !important;
+    gap: 10pt !important;
+    border-bottom: 0.3pt solid #d0c8be !important;
+  }
+  .practice-num { font-size: 8pt !important; min-width: 14pt !important; }
+  .practice-phrase { font-size: 10pt !important; line-height: 1.3 !important; }
+
+  /* ── MINIMAL PAIRS ── */
+  .pairs-list {
+    border: 0.4pt solid #d0c8be !important;
+    border-radius: 3pt !important;
+  }
+  .pair-item {
+    border-bottom: 0.3pt solid #d0c8be !important;
+  }
+  .pair-long-cell {
+    font-size: 10pt !important;
+    padding: 5pt 10pt !important;
+    background: #faf6ee !important;
+  }
+  .pair-short-cell {
+    font-size: 10pt !important;
+    padding: 5pt 10pt !important;
+    background: #eef5f0 !important;
+  }
+
+  /* ── SENTENCES ── */
+  .sentences-list {
+    border: 0.4pt solid #d0c8be !important;
+    border-radius: 3pt !important;
+  }
+  .sentence-row {
+    padding: 6pt 10pt !important;
+    border-bottom: 0.3pt solid #d0c8be !important;
+    gap: 10pt !important;
+  }
+  .sentence-num { font-size: 6.5pt !important; }
+  .sentence-text {
+    font-size: 9.5pt !important;
+    white-space: normal !important;
+    line-height: 1.4 !important;
+  }
+
+  /* ── SORT COLUMNS ── */
+  .sort-columns {
+    border: 0.4pt solid #d0c8be !important;
+    border-radius: 3pt !important;
+  }
+  .sort-col-header {
+    font-size: 6.5pt !important;
+    padding: 4pt 8pt !important;
+  }
+  .sort-col:first-child .sort-col-header {
+    background: #faf6ee !important;
+  }
+  .sort-col:last-child .sort-col-header {
+    background: #eef5f0 !important;
+  }
+  .sort-drop {
+    padding: 8pt !important;
+    min-height: 30pt !important;
+  }
+  .sort-placed {
+    font-size: 8pt !important;
+    padding: 2pt 7pt !important;
+  }
+  .sort-long { background: rgba(175,145,91,0.15) !important; }
+  .sort-short { background: rgba(74,124,106,0.15) !important; }
+
+  /* ── RHYME GRID ── */
+  .rhyme-grid { gap: 16pt !important; }
+  .rhyme-col { gap: 6pt !important; }
+  .rhyme-col-label { font-size: 6.5pt !important; padding-bottom: 5pt !important; }
+  #rhyme-col-a, #rhyme-col-b { gap: 6pt !important; }
+  .rhyme-item {
+    padding: 5pt 10pt !important;
+    border: 0.4pt solid #d0c8be !important;
+    border-radius: 3pt !important;
+    break-inside: avoid;
+  }
+  .rhyme-item.matched {
+    background: #eef5f0 !important;
+    border-color: #2a5e3a !important;
+  }
+  .rhyme-word { font-size: 9.5pt !important; }
+
+  /* ── BOTH SOUNDS ── */
+  .both-wrap {
+    gap: 8pt !important;
+  }
+  .both-chip {
+    font-size: 10pt !important;
+    padding: 6pt 12pt !important;
+    border: 0.4pt solid #d0c8be !important;
+    border-radius: 3pt !important;
+    background: #faf6ee !important;
+  }
+
+  /* ── PRINT ANSWER BLOCKS ── */
+  .print-answers { display: block !important; }
+  .print-a-row {
+    padding: 4pt 0 !important;
+    border-bottom: 0.3pt solid #d8d0c8 !important;
+    break-inside: avoid;
+  }
+  .print-a-q {
+    font-size: 7pt !important;
+    color: #4a4038 !important;
+    line-height: 1.4 !important;
+  }
+  .print-a-num {
+    font-size: 6.5pt !important;
+    color: #8b3020 !important;
+    font-weight: 700 !important;
+    margin-right: 3pt !important;
+  }
+  .print-a-answer {
+    font-size: 7.5pt !important;
+    color: #1a1714 !important;
+    font-style: italic !important;
+    line-height: 1.4 !important;
+  }
+  .print-a-line {
+    border-bottom: 0.5pt solid #ccc !important;
+    height: 12pt !important;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #fff !important;
+    margin-top: 10pt;
+  }
+  .footer .inner {
+    padding: 5pt 0 !important;
+    border-top: 0.5pt solid #d0c8be !important;
+    justify-content: center !important;
+  }
+  .footer-copy {
+    font-size: 7pt !important;
+    color: #4a4038 !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="inner">
+    <div class="topbar-brand">Maria Azbel · <em>English</em></div>
+    <div class="topbar-right">
+      <span class="lesson-badge">#pronunciation</span>
+      <button class="btn-print" onclick="preparePrint()">🖨 Print</button>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="inner">
+    <div class="hero-kicker">Pronunciation · Lesson I</div>
+    <h1>Long & Short <em>I</em></h1>
+    <div class="hero-sounds">
+      <div class="sound-badge sound-badge-long">
+        <div class="sound-ipa">/iː/</div>
+        <div class="sound-label">Long I</div>
+        <div class="sound-example">meet · deep · cream</div>
+      </div>
+      <div class="sound-badge sound-badge-short">
+        <div class="sound-ipa">/ɪ/</div>
+        <div class="sound-label">Short I</div>
+        <div class="sound-example">sit · big · give</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS NAV -->
+<div class="tabs-wrap">
+  <div class="tabs-nav">
+    <button class="tab-btn active" onclick="switchTab(0,this)"><span class="tab-num">0</span>Warm-up</button>
+    <button class="tab-btn" onclick="switchTab(1,this)"><span class="tab-num">I</span>Theory</button>
+    <button class="tab-btn" onclick="switchTab(2,this)"><span class="tab-num">II</span>Long /iː/</button>
+    <button class="tab-btn" onclick="switchTab(3,this)"><span class="tab-num">III</span>Short /ɪ/</button>
+    <button class="tab-btn" onclick="switchTab(4,this)"><span class="tab-num">IV</span>Both Sounds</button>
+    <button class="tab-btn" onclick="switchTab(5,this)"><span class="tab-num">V</span>Sort Words</button>
+    <button class="tab-btn" onclick="switchTab(6,this)"><span class="tab-num">VI</span>Rhymes</button>
+    <button class="tab-btn" onclick="switchTab(7,this)"><span class="tab-num">VII</span>Sentences</button>
+    <button class="tab-btn" onclick="switchTab(8,this)"><span class="tab-num">VIII</span>I & I</button>
+  </div>
+</div>
+
+<!-- ═══ TAB 0: WARM-UP ═══ -->
+<div class="tab-panel active" id="tab-0">
+  <div class="inner">
+    <div class="sec-kicker">Tab 0 · Warm-up</div>
+    <div class="sec-title">Before we <em>begin</em></div>
+    <p class="sec-desc">Watch this short scene from Modern Family. The humour is entirely based on the difference between /iː/ and /ɪ/. Check if you can hear it — and understand why it's funny.</p>
+    <div class="video-wrap">
+      <iframe src="https://drive.google.com/file/d/1rSfrMm0PESFyZWbteeg64WZUEnr-2DG0/preview" allow="autoplay" allowfullscreen></iframe>
+    </div>
+    <div class="next-tab-wrap">
+      <button class="btn btn-primary" onclick="switchTab(1,document.querySelectorAll('.tab-btn')[1])">Next: Theory →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB I: THEORY ═══ -->
+<div class="tab-panel" id="tab-1">
+  <div class="inner">
+    <div class="sec-kicker">Tab I · Theory</div>
+    <div class="sec-title">The <em>two sounds</em></div>
+    <p class="sec-desc">They differ in length, tongue tension, and jaw position. Getting them right matters: one wrong vowel can change a word's meaning entirely.</p>
+
+    <div class="theory-grid">
+      <div class="theory-card theory-long">
+        <div class="theory-tag">The Long /iː/</div>
+        <div class="theory-symbol">/iː/</div>
+        <div class="theory-desc">With the long /iː/, like in "meet," it's simple: pronounced the same as the Russian "и," just about twice as long.</div>
+        <div class="theory-examples">
+          <span class="theory-chip">deep</span>
+          <span class="theory-chip">cream</span>
+          <span class="theory-chip">we</span>
+        </div>
+      </div>
+      <div class="theory-card theory-short">
+        <div class="theory-tag">The Short /ɪ/</div>
+        <div class="theory-symbol">/ɪ/</div>
+        <div class="theory-desc">Unlike /iː/ in "meet," the /ɪ/ in "sit" is short, relaxed, and more like the Russian "ы." Slightly lower your jaw and push air gently from the vocal cords.</div>
+        <div class="theory-examples">
+          <span class="theory-chip">big</span>
+          <span class="theory-chip">this</span>
+          <span class="theory-chip">give</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-heading">How to recognise them on the page</div>
+    <p class="sec-desc" style="margin-bottom:20px;">Knowing the spelling patterns helps you predict pronunciation before you hear the word.</p>
+    <div class="theory-grid">
+      <div>
+        <table class="spell-table spell-long">
+          <thead><tr><th colspan="2">Long /iː/ patterns</th></tr></thead>
+          <tbody>
+            <tr><td>ee</td><td>meet, see, free</td></tr>
+            <tr><td>ea</td><td>team, reach, mean</td></tr>
+            <tr><td>ie / ei</td><td>belief, piece, receive</td></tr>
+            <tr><td>e (end of word)</td><td>me, we, she</td></tr>
+            <tr><td>e + s + e</td><td>these, Chinese, complete</td></tr>
+            <tr><td>y (end of word)</td><td>city, country, ability</td></tr>
+            <tr><td>-ique endings</td><td>unique, boutique, critique</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <table class="spell-table spell-short">
+          <thead><tr><th colspan="2">Short /ɪ/ patterns</th></tr></thead>
+          <tbody>
+            <tr><td>i</td><td>sit, give, dinner</td></tr>
+            <tr><td>ui</td><td>build, quit, guilty</td></tr>
+            <tr><td>y (between consonants)</td><td>system, gym, symbol</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="next-tab-wrap">
+      <button class="btn btn-primary" onclick="switchTab(2,document.querySelectorAll('.tab-btn')[2])">Next: Long /iː/ Practice →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB II: LONG /iː/ ═══ -->
+<div class="tab-panel" id="tab-2">
+  <div class="inner">
+    <div class="sec-kicker">Tab II · Practice · Long /iː/</div>
+    <div class="sec-title">Listen & repeat — <em>long /iː/</em></div>
+    <p class="sec-desc"><span style="color:var(--gold);font-weight:700;">Gold</span> letters mark the /iː/ sound. Listen, then say each phrase or sentence aloud.</p>
+
+    <div class="sub-heading">Phrases</div>
+    <div class="audio-wrap">
+      <iframe src="https://drive.google.com/file/d/1Q-TvVH6XfCIJelvHBC1yEtCYU2rA_raW/preview" allow="autoplay"></iframe>
+    </div>
+    <div class="practice-list">
+      <div class="practice-item"><div class="practice-num">1</div><div class="practice-phrase">Gr<mark class="long">ee</mark>n l<mark class="long">ea</mark>f</div></div>
+      <div class="practice-item"><div class="practice-num">2</div><div class="practice-phrase">Cl<mark class="long">ea</mark>n sh<mark class="long">ee</mark>t</div></div>
+      <div class="practice-item"><div class="practice-num">3</div><div class="practice-phrase">Sw<mark class="long">ee</mark>t tr<mark class="long">ea</mark>t</div></div>
+      <div class="practice-item"><div class="practice-num">4</div><div class="practice-phrase">P<mark class="long">ea</mark>k w<mark class="long">ee</mark>k</div></div>
+      <div class="practice-item"><div class="practice-num">5</div><div class="practice-phrase">N<mark class="long">eat</mark> s<mark class="long">eat</mark></div></div>
+      <div class="practice-item"><div class="practice-num">6</div><div class="practice-phrase">Qu<mark class="long">ee</mark>n b<mark class="long">ee</mark></div></div>
+      <div class="practice-item"><div class="practice-num">7</div><div class="practice-phrase">Dr<mark class="long">ea</mark>m t<mark class="long">ea</mark>m</div></div>
+      <div class="practice-item"><div class="practice-num">8</div><div class="practice-phrase">Str<mark class="long">ee</mark>t sc<mark class="long">ene</mark></div></div>
+      <div class="practice-item"><div class="practice-num">9</div><div class="practice-phrase">K<mark class="long">ey</mark> p<mark class="long">ie</mark>ce</div></div>
+      <div class="practice-item"><div class="practice-num">10</div><div class="practice-phrase">Un<mark class="long">ique</mark> bout<mark class="long">ique</mark></div></div>
+    </div>
+
+    <div class="sub-heading">Sentences</div>
+    <div class="audio-wrap">
+      <iframe src="https://drive.google.com/file/d/10Y7S-9sCLWJaWle3b-rMAulk8gGv42C1/preview" allow="autoplay"></iframe>
+    </div>
+    <div class="sentences-list">
+      <div class="sentence-row"><div class="sentence-num">1</div><div class="sentence-text">The sl<mark class="long">ee</mark>k, gr<mark class="long">ee</mark>n tr<mark class="long">ee</mark> l<mark class="long">ea</mark>ves gl<mark class="long">ea</mark>m fr<mark class="long">ee</mark>ly.</div></div>
+      <div class="sentence-row"><div class="sentence-num">2</div><div class="sentence-text">Pl<mark class="long">ea</mark>se s<mark class="long">ee</mark> the t<mark class="long">ea</mark>m m<mark class="long">eet</mark> by the s<mark class="long">ea</mark> at thr<mark class="long">ee</mark>.</div></div>
+      <div class="sentence-row"><div class="sentence-num">3</div><div class="sentence-text">Sh<mark class="long">e</mark> n<mark class="long">ee</mark>ds a sw<mark class="long">ee</mark>t tr<mark class="long">eat</mark> to compl<mark class="long">ete</mark> her m<mark class="long">eal</mark>.</div></div>
+      <div class="sentence-row"><div class="sentence-num">4</div><div class="sentence-text">H<mark class="long">e</mark> s<mark class="long">ee</mark>ks a n<mark class="long">eat</mark>, cl<mark class="long">ea</mark>n sh<mark class="long">ee</mark>t.</div></div>
+      <div class="sentence-row"><div class="sentence-num">5</div><div class="sentence-text">The qu<mark class="long">ee</mark>n b<mark class="long">ee</mark> fl<mark class="long">i</mark>es fr<mark class="long">ee</mark>ly to the s<mark class="long">ea</mark>.</div></div>
+    </div>
+
+    <div class="next-tab-wrap">
+      <button class="btn btn-primary" onclick="switchTab(3,document.querySelectorAll('.tab-btn')[3])">Next: Short /ɪ/ →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB III: SHORT /ɪ/ ═══ -->
+<div class="tab-panel" id="tab-3">
+  <div class="inner">
+    <div class="sec-kicker">Tab III · Practice · Short /ɪ/</div>
+    <div class="sec-title">Listen & repeat — <em>short /ɪ/</em></div>
+    <p class="sec-desc"><span style="color:var(--olive);font-weight:700;">Green</span> letters mark the /ɪ/ sound. Relax your jaw and don't hold the vowel.</p>
+
+    <div class="sub-heading">Phrases</div>
+    <div class="audio-wrap">
+      <iframe src="https://drive.google.com/file/d/18bJ-LIhBzZxOZqtVm0tdWwbghy2WTKDs/preview" allow="autoplay"></iframe>
+    </div>
+    <div class="practice-list">
+      <div class="practice-item"><div class="practice-num">1</div><div class="practice-phrase">Q<mark class="short">ui</mark>ck f<mark class="short">i</mark>x</div></div>
+      <div class="practice-item"><div class="practice-num">2</div><div class="practice-phrase">B<mark class="short">i</mark>g d<mark class="short">i</mark>p</div></div>
+      <div class="practice-item"><div class="practice-num">3</div><div class="practice-phrase">Sl<mark class="short">i</mark>m f<mark class="short">i</mark>t</div></div>
+      <div class="practice-item"><div class="practice-num">4</div><div class="practice-phrase">Ch<mark class="short">i</mark>ll p<mark class="short">i</mark>ll</div></div>
+      <div class="practice-item"><div class="practice-num">5</div><div class="practice-phrase">P<mark class="short">i</mark>nk dr<mark class="short">i</mark>nk</div></div>
+      <div class="practice-item"><div class="practice-num">6</div><div class="practice-phrase">Th<mark class="short">i</mark>ck m<mark class="short">i</mark>st</div></div>
+      <div class="practice-item"><div class="practice-num">7</div><div class="practice-phrase">F<mark class="short">i</mark>sh st<mark class="short">i</mark>cks</div></div>
+      <div class="practice-item"><div class="practice-num">8</div><div class="practice-phrase">W<mark class="short">i</mark>ndm<mark class="short">i</mark>ll sp<mark class="short">i</mark>n</div></div>
+      <div class="practice-item"><div class="practice-num">9</div><div class="practice-phrase">Gr<mark class="short">i</mark>ll r<mark class="short">i</mark>bs</div></div>
+      <div class="practice-item"><div class="practice-num">10</div><div class="practice-phrase">Tw<mark class="short">i</mark>n h<mark class="short">i</mark>lls</div></div>
+    </div>
+
+    <div class="sub-heading">Sentences</div>
+    <div class="audio-wrap">
+      <iframe src="https://drive.google.com/file/d/1aiCP1_JWvfRs1dgBMCQmA7Pf7zDyIaTH/preview" allow="autoplay"></iframe>
+    </div>
+    <div class="sentences-list">
+      <div class="sentence-row"><div class="sentence-num">1</div><div class="sentence-text">The b<mark class="short">i</mark>g f<mark class="short">i</mark>sh sw<mark class="short">i</mark>ms <mark class="short">i</mark>n the ch<mark class="short">i</mark>ll.</div></div>
+      <div class="sentence-row"><div class="sentence-num">2</div><div class="sentence-text">T<mark class="short">i</mark>m h<mark class="short">i</mark>d the sl<mark class="short">i</mark>m st<mark class="short">i</mark>ck <mark class="short">i</mark>n h<mark class="short">i</mark>s k<mark class="short">i</mark>t.</div></div>
+      <div class="sentence-row"><div class="sentence-num">3</div><div class="sentence-text">B<mark class="short">i</mark>ll w<mark class="short">i</mark>ll f<mark class="short">i</mark>x the th<mark class="short">i</mark>n gr<mark class="short">i</mark>ll w<mark class="short">i</mark>th qu<mark class="short">i</mark>ck sk<mark class="short">i</mark>lls.</div></div>
+      <div class="sentence-row"><div class="sentence-num">4</div><div class="sentence-text">The w<mark class="short">i</mark>ndm<mark class="short">i</mark>ll sp<mark class="short">i</mark>ns br<mark class="short">i</mark>skly <mark class="short">i</mark>n the w<mark class="short">i</mark>nd.</div></div>
+      <div class="sentence-row"><div class="sentence-num">5</div><div class="sentence-text">S<mark class="short">i</mark>x k<mark class="short">i</mark>ds sk<mark class="short">i</mark>pped the h<mark class="short">i</mark>ll.</div></div>
+    </div>
+
+    <div class="next-tab-wrap">
+      <button class="btn btn-primary" onclick="switchTab(4,document.querySelectorAll('.tab-btn')[4])">Next: Both Sounds →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB IV: BOTH SOUNDS ═══ -->
+<div class="tab-panel" id="tab-4">
+  <div class="inner">
+    <div class="sec-kicker">Tab IV · Practice · Both Sounds</div>
+    <div class="sec-title">Let's compare <em>/iː/ and /ɪ/</em></div>
+    <p class="sec-desc"><span style="color:var(--gold);font-weight:700;">Gold</span> = /iː/ · <span style="color:var(--olive);font-weight:700;">Green</span> = /ɪ/. Listen, then say each pair and combination aloud.</p>
+
+    <div class="sub-heading">Minimal pairs — listen & repeat</div>
+    <div class="audio-wrap">
+      <iframe src="https://drive.google.com/file/d/1rJytp6C0Fc_OSTH62trdgJ7HnOIavRDr/preview" allow="autoplay"></iframe>
+    </div>
+    <div class="pairs-list" id="pairsList"></div>
+
+    <div class="sub-heading">Word combinations — both sounds</div>
+    <div class="audio-wrap">
+      <iframe src="https://drive.google.com/file/d/1fuXxuxEngSwHg889L-OkFKvcb7P3Afhj/preview" allow="autoplay"></iframe>
+    </div>
+    <div class="practice-list">
+      <div class="practice-item"><div class="practice-num">1</div><div class="practice-phrase">Sw<mark class="long">ee</mark>t p<mark class="short">i</mark>ll</div></div>
+      <div class="practice-item"><div class="practice-num">2</div><div class="practice-phrase">F<mark class="short">i</mark>sh m<mark class="long">ea</mark>l</div></div>
+      <div class="practice-item"><div class="practice-num">3</div><div class="practice-phrase">B<mark class="short">i</mark>g s<mark class="long">eat</mark></div></div>
+      <div class="practice-item"><div class="practice-num">4</div><div class="practice-phrase">R<mark class="short">i</mark>ch t<mark class="long">ea</mark>m</div></div>
+      <div class="practice-item"><div class="practice-num">5</div><div class="practice-phrase">F<mark class="long">ee</mark>l ch<mark class="short">i</mark>ll</div></div>
+      <div class="practice-item"><div class="practice-num">6</div><div class="practice-phrase">W<mark class="short">i</mark>ll l<mark class="long">ea</mark>p</div></div>
+      <div class="practice-item"><div class="practice-num">7</div><div class="practice-phrase">Cl<mark class="long">ea</mark>n gr<mark class="short">i</mark>ll</div></div>
+      <div class="practice-item"><div class="practice-num">8</div><div class="practice-phrase">Fr<mark class="long">ee</mark> sh<mark class="short">i</mark>p</div></div>
+      <div class="practice-item"><div class="practice-num">9</div><div class="practice-phrase">Sl<mark class="long">ee</mark>k b<mark class="short">i</mark>n</div></div>
+      <div class="practice-item"><div class="practice-num">10</div><div class="practice-phrase">S<mark class="long">ee</mark> sk<mark class="short">i</mark>lls</div></div>
+    </div>
+
+    <div class="next-tab-wrap">
+      <button class="btn btn-primary" onclick="switchTab(5,document.querySelectorAll('.tab-btn')[5])">Next: Sort Words →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB V: SORT WORDS ═══ -->
+<div class="tab-panel" id="tab-5">
+  <div class="inner">
+    <div class="sec-kicker">Tab V · Homework · Sort Words</div>
+    <div class="sec-title">Which column <em>does it belong to?</em></div>
+    <p class="sec-desc">Listen, then drag and drop the words to the correct columns.</p>
+
+    <div class="audio-wrap">
+      <iframe src="https://drive.google.com/file/d/1ny_JfTn_vd8i-bdDrIdqX4iqT-5DS753/preview" allow="autoplay"></iframe>
+    </div>
+
+    <div class="sort-bank" id="sortBank"></div>
+    <div class="sort-columns">
+      <div class="sort-col" id="col-long">
+        <div class="sort-col-header">Long /iː/</div>
+        <div class="sort-drop" id="drop-long"></div>
+      </div>
+      <div class="sort-col" id="col-short">
+        <div class="sort-col-header">Short /ɪ/</div>
+        <div class="sort-drop" id="drop-short"></div>
+      </div>
+    </div>
+    <div class="sort-actions">
+      <button class="btn-check" onclick="checkSort()">Check answers</button>
+      <button class="btn-check" onclick="resetSort()">Reset</button>
+      <span class="sort-result" id="sortResult"></span>
+    </div>
+    <div class="print-answers" id="print-sort"></div>
+
+    <div class="next-tab-wrap">
+      <button class="btn btn-primary" onclick="switchTab(6,document.querySelectorAll('.tab-btn')[6])">Next: Rhymes →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB VI: RHYMES ═══ -->
+<div class="tab-panel" id="tab-6">
+  <div class="inner">
+    <div class="sec-kicker">Tab VI · Homework · Rhyming Match</div>
+    <div class="sec-title">Which words <em>rhyme?</em></div>
+    <p class="sec-desc">Tap a word from Column A, then tap its rhyming partner in Column B. Pay attention to the length of the vowel.</p>
+
+    <div class="rhyme-grid">
+      <div class="rhyme-col">
+        <div class="rhyme-col-label">Column A</div>
+        <div id="rhyme-col-a"></div>
+      </div>
+      <div class="rhyme-col">
+        <div class="rhyme-col-label">Column B</div>
+        <div id="rhyme-col-b"></div>
+      </div>
+    </div>
+    <div style="margin-top:16px; display:flex; gap:10px; align-items:center;">
+      <button class="btn-check" onclick="resetRhyme()">Reset</button>
+      <span id="rhyme-score" style="font-size:13px; color:var(--warm-grey); font-style:italic;"></span>
+    </div>
+    <div class="print-answers" id="print-rhyme"></div>
+
+    <div class="next-tab-wrap">
+      <button class="btn btn-primary" onclick="switchTab(7,document.querySelectorAll('.tab-btn')[7])">Next: Sentences →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB VII: SENTENCES ═══ -->
+<div class="tab-panel" id="tab-7">
+  <div class="inner">
+    <div class="sec-kicker">Tab VII · Homework · Read Aloud</div>
+    <div class="sec-title">Read the sentences <em>out loud</em></div>
+    <p class="sec-desc">Listen several times, then read each sentence paying close attention to the <span style="color:var(--gold);font-weight:700;">gold</span> (/iː/) and <span style="color:var(--olive);font-weight:700;">green</span> (/ɪ/) sounds.</p>
+
+    <div class="audio-wrap">
+      <iframe src="https://drive.google.com/file/d/1TGgDDFX0FY46KmXxZ4476nbVYsUk1o6O/preview" allow="autoplay"></iframe>
+    </div>
+
+    <div class="sentences-list">
+      <div class="sentence-row"><div class="sentence-num">1</div><div class="sentence-text">The sl<mark class="long">ee</mark>k mach<mark class="long">ine</mark> can f<mark class="short">i</mark>x a qu<mark class="short">i</mark>ck l<mark class="long">eak</mark>.</div></div>
+      <div class="sentence-row"><div class="sentence-num">2</div><div class="sentence-text">B<mark class="long">eet</mark> gr<mark class="long">ee</mark>ns w<mark class="short">i</mark>th a th<mark class="short">i</mark>ck d<mark class="short">i</mark>p make a n<mark class="long">eat</mark> m<mark class="long">eal</mark>.</div></div>
+      <div class="sentence-row"><div class="sentence-num">3</div><div class="sentence-text">The b<mark class="short">i</mark>g scr<mark class="long">een</mark> <mark class="short">i</mark>n the gym w<mark class="short">i</mark>ll show the new sc<mark class="long">ene</mark>.</div></div>
+      <div class="sentence-row"><div class="sentence-num">4</div><div class="sentence-text">The t<mark class="long">ea</mark>m w<mark class="short">i</mark>ll m<mark class="long">eet</mark> <mark class="short">i</mark>n the c<mark class="short">i</mark>ty to p<mark class="short">i</mark>ck a new k<mark class="short">i</mark>t.</div></div>
+      <div class="sentence-row"><div class="sentence-num">5</div><div class="sentence-text">Sh<mark class="long">e</mark> n<mark class="long">ee</mark>ds a d<mark class="long">ee</mark>p d<mark class="short">i</mark>sh to f<mark class="short">i</mark>t the b<mark class="short">i</mark>g b<mark class="long">ea</mark>ns.</div></div>
+    </div>
+
+    <div class="next-tab-wrap">
+      <button class="btn btn-primary" onclick="switchTab(8,document.querySelectorAll('.tab-btn')[8])">Next: I & I →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB VIII: BOTH SOUNDS IN ONE WORD ═══ -->
+<div class="tab-panel" id="tab-8">
+  <div class="inner">
+    <div class="sec-kicker">Tab VIII · Advanced · I & I</div>
+    <div class="sec-title">Both sounds <em>in one word</em></div>
+    <p class="sec-desc">These words contain both /iː/ and /ɪ/. <span style="color:var(--gold);font-weight:700;">Gold</span> = /iː/ · <span style="color:var(--olive);font-weight:700;">Green</span> = /ɪ/. Listen and repeat.</p>
+
+    <div class="audio-wrap">
+      <iframe src="https://drive.google.com/file/d/18zgcGqP7HSJ0hQoYmNlpZrVREVThMjFV/preview" allow="autoplay"></iframe>
+    </div>
+
+    <div class="both-wrap">
+      <div class="both-chip">f<mark class="short">i</mark>ft<mark class="long">ee</mark>n</div>
+      <div class="both-chip"><mark class="short">I</mark>tal<mark class="long">y</mark></div>
+      <div class="both-chip">s<mark class="short">i</mark>ll<mark class="long">y</mark></div>
+      <div class="both-chip">m<mark class="short">i</mark>n<mark class="short">i</mark>str<mark class="long">y</mark></div>
+      <div class="both-chip">gu<mark class="short">i</mark>lt<mark class="long">y</mark></div>
+      <div class="both-chip">real<mark class="short">i</mark>st<mark class="short">i</mark>c</div>
+      <div class="both-chip"><mark class="long">feel</mark><mark class="short">ing</mark></div>
+      <div class="both-chip">c<mark class="short">i</mark>t<mark class="long">y</mark></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="complete-card">
+      <div class="complete-badge">Lesson Complete</div>
+      <div class="complete-title">Well done —<br><em>that's a wrap.</em></div>
+      <p class="complete-note">Two sounds. One small muscle movement. A completely different word. You can hear it now. Trust that.</p>
+      <button class="btn btn-done" onclick="preparePrint()">🖨 Save as PDF</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="inner">
+    <div class="footer-copy">© 2026 Maria Azbel</div>
+  </div>
+</footer>
+
+<script>
+// ── TABS ──────────────────────────────────────
+function switchTab(idx, btn) {
+  document.querySelectorAll('.tab-panel').forEach((p,i) => p.classList.toggle('active', i===idx));
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', i===idx));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ── MINIMAL PAIRS ──────────────────────────────
+const PAIRS = [
+  ['Beat','Bit'],['Feel','Fill'],['Heat','Hit'],['Seat','Sit'],
+  ['Reach','Rich'],['Sheep','Ship'],['Bean','Bin'],['Peel','Pill'],
+  ['Leap','Lip'],['Team','Tim']
+];
+
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-GB'; u.rate = 0.85;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+
+function buildPairs() {
+  const list = document.getElementById('pairsList');
+  list.innerHTML = PAIRS.map(([a,b]) => `
+    <div class="pair-item">
+      <div class="pair-long-cell">${a}</div>
+      <div class="pair-short-cell">${b}</div>
+    </div>`).join('');
+}
+
+// ── SORT: drag and drop ────────────────────────
+const SORT_WORDS = [
+  {w:'boutique',cat:'long'},{w:'symbol',cat:'short'},{w:'critique',cat:'long'},
+  {w:'system',cat:'short'},{w:'reach',cat:'long'},{w:'gym',cat:'short'},
+  {w:'feel',cat:'long'},{w:'this',cat:'short'},{w:'piece',cat:'long'},
+  {w:'duty',cat:'long'},{w:'dinner',cat:'short'},{w:'Chinese',cat:'long'},
+  {w:'belief',cat:'long'},{w:'sit',cat:'short'},{w:'give',cat:'short'},
+  {w:'me',cat:'long'},{w:'quick',cat:'short'},{w:'she',cat:'long'},
+  {w:'receive',cat:'long'},{w:'these',cat:'long'},{w:'building',cat:'short'},
+  {w:'quit',cat:'short'},
+];
+
+let sortState = {}; // null | 'long' | 'short'
+let dragWord = null;
+
+function buildSort() {
+  sortState = {};
+  SORT_WORDS.forEach(d => { sortState[d.w] = null; });
+  renderSort();
+
+  // Drop zone listeners
+  ['drop-long','drop-short'].forEach(id => {
+    const zone = document.getElementById(id);
+    zone.addEventListener('dragover', e => { e.preventDefault(); zone.style.outline = '2px dashed var(--gold)'; });
+    zone.addEventListener('dragleave', () => { zone.style.outline = ''; });
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      zone.style.outline = '';
+      const word = e.dataTransfer.getData('text/plain');
+      const col = id === 'drop-long' ? 'long' : 'short';
+      if (word) { sortState[word] = col; renderSort(); }
+    });
+  });
+
+  // Bank drop zone (return)
+  const bank = document.getElementById('sortBank');
+  bank.addEventListener('dragover', e => { e.preventDefault(); bank.style.outline = '2px dashed rgba(58,50,40,0.25)'; });
+  bank.addEventListener('dragleave', () => { bank.style.outline = ''; });
+  bank.addEventListener('drop', e => {
+    e.preventDefault();
+    bank.style.outline = '';
+    const word = e.dataTransfer.getData('text/plain');
+    if (word) { sortState[word] = null; renderSort(); }
+  });
+}
+
+function renderSort() {
+  const bank = document.getElementById('sortBank');
+  const unplaced = SORT_WORDS.filter(d => sortState[d.w] === null);
+  bank.innerHTML = unplaced.map(d =>
+    `<span class="sort-word" draggable="true" data-word="${d.w}"
+      ondragstart="onSortDragStart(event,'${d.w}')"
+      ondragend="onSortDragEnd(event)">${d.w}</span>`
+  ).join('') || '<span class="sort-placeholder">All words placed ✓</span>';
+
+  ['long','short'].forEach(cat => {
+    const drop = document.getElementById('drop-' + cat);
+    const placed = SORT_WORDS.filter(d => sortState[d.w] === cat);
+    drop.innerHTML = placed.map(d =>
+      `<span class="sort-placed sort-${cat}" draggable="true" data-word="${d.w}"
+        ondragstart="onSortDragStart(event,'${d.w}')"
+        ondragend="onSortDragEnd(event)">${d.w}</span>`
+    ).join('') || '<span class="sort-placeholder">—</span>';
+  });
+  document.getElementById('sortResult').textContent = '';
+}
+
+function onSortDragStart(e, word) {
+  e.dataTransfer.setData('text/plain', word);
+  setTimeout(() => { const el = document.querySelector(`[data-word="${word}"]`); if(el) el.style.opacity='0.4'; }, 0);
+}
+function onSortDragEnd(e) {
+  document.querySelectorAll('.sort-word, .sort-placed').forEach(el => el.style.opacity = '');
+}
+
+function checkSort() {
+  let correct = 0;
+  SORT_WORDS.forEach(d => { if (sortState[d.w] === d.cat) correct++; });
+  const total = SORT_WORDS.length;
+  const res = document.getElementById('sortResult');
+  if (correct === total) { res.textContent = `✓ All ${total} correct!`; res.className = 'sort-result ok'; }
+  else { res.textContent = `${correct} / ${total} correct.`; res.className = 'sort-result no'; }
+}
+
+function resetSort() { buildSort(); }
+
+// ── RHYME MATCH ────────────────────────────────
+const RHYME_A = ['Seat','Cheap','Break','Pill','Bread','Sit','Steak','Chip','Free','These'];
+const RHYME_B = ['Tree','Meat','Take','Chinese','Head','Sleep','Snake','Skill','Slip','Kit'];
+const RHYME_KEY = {
+  'Seat':'Meat','Cheap':'Sleep','Break':'Take','Pill':'Skill',
+  'Bread':'Head','Sit':'Kit','Steak':'Snake','Chip':'Slip',
+  'Free':'Tree','These':'Chinese'
+};
+let rhymeSelA = null, rhymeMatched = new Set();
+
+function buildRhyme() {
+  rhymeSelA = null; rhymeMatched = new Set();
+  const colA = document.getElementById('rhyme-col-a');
+  const colB = document.getElementById('rhyme-col-b');
+  // Apply flex+gap directly on the container that holds the items
+  [colA, colB].forEach(el => { el.style.display='flex'; el.style.flexDirection='column'; el.style.gap='20px'; });
+  colA.innerHTML = RHYME_A.map(w =>
+    `<div class="rhyme-item" id="ra-${w}" onclick="selectRhymeA('${w}')"><span class="rhyme-word">${w}</span></div>`
+  ).join('');
+  colB.innerHTML = RHYME_B.map(w =>
+    `<div class="rhyme-item" id="rb-${w}" onclick="selectRhymeB('${w}')"><span class="rhyme-word">${w}</span></div>`
+  ).join('');
+  document.getElementById('rhyme-score').textContent = '';
+}
+
+function selectRhymeA(word) {
+  if (rhymeMatched.has(word)) return;
+  document.querySelectorAll('#rhyme-col-a .rhyme-item').forEach(el => el.classList.remove('selected-a'));
+  rhymeSelA = word;
+  document.getElementById('ra-' + word).classList.add('selected-a');
+}
+
+function selectRhymeB(word) {
+  if (!rhymeSelA || rhymeMatched.has(word)) return;
+  if (word === RHYME_KEY[rhymeSelA]) {
+    document.getElementById('ra-' + rhymeSelA).classList.replace('selected-a','matched');
+    document.getElementById('rb-' + word).classList.add('matched');
+    rhymeMatched.add(rhymeSelA); rhymeMatched.add(word);
+    document.getElementById('rhyme-score').textContent = `${rhymeMatched.size/2} / ${RHYME_A.length} matched`;
+    rhymeSelA = null;
+  } else {
+    const el = document.getElementById('rb-' + word);
+    el.classList.add('selected-b');
+    setTimeout(() => el.classList.remove('selected-b'), 600);
+  }
+}
+
+function resetRhyme() { buildRhyme(); }
+
+// ── PRINT ──────────────────────────────────────
+function preparePrint() {
+  const longPlaced = SORT_WORDS.filter(d => sortState[d.w]==='long').map(d=>d.w);
+  const shortPlaced = SORT_WORDS.filter(d => sortState[d.w]==='short').map(d=>d.w);
+  document.getElementById('print-sort').innerHTML = `
+    <div class="print-a-row"><div class="print-a-q"><span class="print-a-num">Long /iː/</span> ${longPlaced.length?longPlaced.join(', '):'—'}</div></div>
+    <div class="print-a-row"><div class="print-a-q"><span class="print-a-num">Short /ɪ/</span> ${shortPlaced.length?shortPlaced.join(', '):'—'}</div></div>`;
+
+  const rhymePairs = Object.keys(RHYME_KEY).filter(a => {
+    const el = document.getElementById('ra-'+a);
+    return el && el.classList.contains('matched');
+  }).map(a => `${a} — ${RHYME_KEY[a]}`);
+  document.getElementById('print-rhyme').innerHTML = rhymePairs.length
+    ? rhymePairs.map((p,i) => `<div class="print-a-row"><div class="print-a-q"><span class="print-a-num">${i+1}.</span> <span class="print-a-answer">${p}</span></div></div>`).join('')
+    : '<div class="print-a-row"><div class="print-a-line"></div></div>'.repeat(10);
+
+  window.print();
+}
+
+// ── INIT ───────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  buildPairs();
+  buildSort();
+  buildRhyme();
+});
+</script>
+</body>
+</html>
